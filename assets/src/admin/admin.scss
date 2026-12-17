@@ -1,0 +1,15 @@
+/**
+ * AI Image Studio — admin screens.
+ *
+ * Layout and colour come from WordPress core admin classes (.postbox, .card, .notice,
+ * .widefat, .form-table, .tablenav) wherever they exist. What remains here has no core
+ * equivalent, and uses only WordPress design tokens from @wordpress/base-styles and the
+ * admin colour scheme variable (--wp-admin-theme-color).
+ */
+@use "../shared/voice";
+@use "styles/common";
+@use "styles/settings";
+@use "styles/reports";
+@use "styles/styles";
+@use "styles/images";
+@use "styles/setup";

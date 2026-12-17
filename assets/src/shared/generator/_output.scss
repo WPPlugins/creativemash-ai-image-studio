@@ -1,0 +1,257 @@
+// Output: how many, More options, the final prompt, menus and Generate.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../tokens" as *;
+
+.cmais-stepper {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	height: $ais-control-height;
+	padding: 0 $grid-unit-05;
+	border-radius: $ais-radius-control;
+	background: $gray-100;
+
+	.components-button {
+		width: $grid-unit-40;
+		min-width: 0;
+		height: $grid-unit-40;
+		padding: 0;
+		justify-content: center;
+		border-radius: $radius-medium;
+	}
+
+	span {
+		min-width: $grid-unit-30;
+		font-size: $font-size-medium;
+		font-weight: 500;
+		text-align: center;
+	}
+}
+
+// More options -----------------------------------------------------------------
+
+.cmais-more-toggle.components-button {
+	align-self: flex-start;
+	margin-top: $grid-unit-10;
+	height: auto;
+	padding: 0;
+	gap: $grid-unit-05;
+	font-weight: 500;
+	text-decoration: none;
+
+	svg {
+		display: block;
+	}
+}
+
+.cmais-more {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-15;
+	padding: $grid-unit-15;
+	border-radius: $ais-radius-panel - 2px;
+	background: $gray-100;
+
+	// Inside the grey area, pills sit on white.
+	.cmais-pill.components-button {
+		background: $white;
+		box-shadow: inset 0 0 0 1px $gray-200;
+	}
+
+	.components-textarea-control__input {
+		border-radius: $ais-radius-control;
+	}
+}
+
+// The final prompt: read-only, with a pen in the corner to edit it.
+.cmais-final {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-10;
+
+	&__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: $font-size-small;
+		font-weight: 500;
+
+		.components-button.is-link {
+			font-size: $font-size-small;
+			text-decoration: none;
+		}
+	}
+
+	&__box {
+		position: relative;
+		border: $border-width solid $gray-200;
+		border-radius: $ais-radius-control;
+		background: $white;
+
+		&.is-editing {
+			border-color: $ais-theme;
+			box-shadow: 0 0 0 1px $ais-theme;
+		}
+	}
+
+	&__text,
+	&__text:focus {
+		display: block;
+		width: 100%;
+		margin: 0;
+		padding: $grid-unit-10 $grid-unit-80 + $grid-unit-10 $grid-unit-10 $grid-unit-10 + 2px;
+		border: 0;
+		border-radius: $ais-radius-control;
+		outline: none;
+		box-shadow: none;
+		background: transparent;
+		resize: vertical;
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: $helptext-font-size - 1px;
+		line-height: 1.5;
+	}
+
+	// Copy and edit, in the top-right corner.
+	&__tools {
+		position: absolute;
+		top: $grid-unit-05 + 2px;
+		right: $grid-unit-05 + 2px;
+		display: flex;
+		gap: $grid-unit-05;
+	}
+
+	&__edit.components-button {
+		width: $grid-unit-40 - 4px;
+		min-width: 0;
+		height: $grid-unit-40 - 4px;
+		padding: 0;
+		justify-content: center;
+		border-radius: $radius-medium + 2px;
+		background: $gray-100;
+		color: $gray-900;
+
+		&:hover {
+			background: $gray-200;
+		}
+	}
+}
+
+.cmais-menu {
+	width: 320px;
+	max-width: calc(100vw - #{$grid-unit-40});
+
+	// Name, with an optional note underneath; leaves room for the tick.
+	&__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+		padding-right: $grid-unit-10;
+		text-align: left;
+		white-space: normal;
+
+		small {
+			display: -webkit-box;
+			overflow: hidden;
+			color: $gray-700;
+			font-size: $helptext-font-size;
+			line-height: 1.35;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+		}
+	}
+
+	.components-menu-item__item {
+		min-width: 0;
+		margin-right: auto;
+	}
+	padding: $grid-unit-05;
+
+	// Style menu: a thumbnail next to each name.
+	&__thumbrow {
+		display: flex;
+		align-items: center;
+		gap: $grid-unit-10;
+		min-width: 0;
+
+		img,
+		.cmais-menu__blank {
+			flex: 0 0 auto;
+			width: $grid-unit-40;
+			height: $grid-unit-40;
+			border-radius: $radius-medium + 2px;
+			background: $gray-100;
+			object-fit: cover;
+		}
+	}
+
+	// Rows grow with their content (a name and a note, or a thumbnail).
+	.components-menu-item__button.components-button {
+		height: auto;
+		min-height: $grid-unit-40 + $grid-unit-05;
+		padding-top: 6px;
+		padding-bottom: 6px;
+		border-radius: $radius-medium + 2px;
+	}
+
+	&__foot {
+		grid-column: 1 / -1;
+		margin: 0;
+		padding: $grid-unit-10 $grid-unit-15;
+		border-top: $border-width solid $gray-100;
+	}
+
+	&__dims {
+		padding: $grid-unit-05 $grid-unit-10 $grid-unit-10;
+	}
+}
+
+.cmais-generate.components-button {
+	width: 100%;
+	height: $grid-unit-50 + $grid-unit-05 + 2px;
+	justify-content: space-between;
+	padding: 0 $grid-unit-20;
+	border-radius: $ais-radius-control;
+	font-weight: 600;
+
+	.cmais-generate__cost {
+		font-weight: 400;
+		opacity: 0.85;
+	}
+}
+
+// The copy icon (final prompt, style screen): a quiet icon like the microphone, same size.
+.cmais-copy.components-button {
+	width: $button-size-small;
+	min-width: 0;
+	height: $button-size-small;
+	padding: 0;
+	justify-content: center;
+	border-radius: 50%;
+	background: transparent;
+	color: $gray-700;
+
+	&:hover:not(:disabled) {
+		background: $gray-100;
+		color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+
+// Generate, with Stop beside it while an AI request runs.
+.cmais-generate-row {
+	display: flex;
+	gap: $grid-unit-10;
+
+	.cmais-generate.components-button {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.cmais-stop.components-button {
+		height: $grid-unit-50 + $grid-unit-05 + 2px;
+		padding: 0 $grid-unit-20;
+		border-radius: $ais-radius-control;
+	}
+}

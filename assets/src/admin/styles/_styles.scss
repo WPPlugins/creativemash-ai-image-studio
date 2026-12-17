@@ -1,0 +1,83 @@
+// Style screen: reference images and Export style.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../../shared/tokens" as *;
+
+/* Style Profile reference images (sortable thumbnails; no core equivalent). */
+.cmais-refs__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: $grid-unit-10;
+	margin: 0;
+}
+
+.cmais-refs__item {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-05;
+	width: $grid-unit-80 * 2;
+	margin: 0;
+
+	select,
+	input[type="text"] {
+		width: 100%;
+		max-width: none;
+		min-height: $grid-unit-40;
+	}
+}
+
+.cmais-refs__thumb {
+	position: relative;
+	display: block;
+	aspect-ratio: 1;
+	overflow: hidden;
+	border-radius: $radius-medium;
+	background: $gray-100;
+	cursor: move;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.cmais-refs__missing {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	padding: $grid-unit-05;
+	color: $alert-red;
+	font-size: $font-size-x-small;
+	text-align: center;
+}
+
+.cmais-refs__remove {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	width: $grid-unit-30;
+	height: $grid-unit-30;
+	border-radius: $radius-round;
+	background: rgba($gray-900, 0.7) !important;
+	color: $white !important;
+	font-size: $font-size-large;
+	line-height: $grid-unit-30;
+	text-align: center;
+	text-decoration: none;
+}
+
+.cmais-report .num, .widefat .num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Style screen: "Export style" in the Publish box, with the same grey icon as Status/Visibility. */
+.cmais-export-style .dashicons {
+	margin-right: 2px;
+	color: inherit;
+	vertical-align: text-bottom;
+}

@@ -1,0 +1,83 @@
+// Pills: the one look for every choice.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../tokens" as *;
+
+.cmais-pill-wrap {
+	display: flex;
+	min-width: 0;
+
+	&--grow {
+		flex: 1 1 0;
+	}
+
+	&--fit {
+		flex: 0 0 auto;
+
+		// In the narrow sidebar it wraps onto its own line, so let it fill that line.
+		.cmais-generator--post & {
+			flex: 1 1 auto;
+		}
+	}
+
+	// Stacked rows: full width.
+	.cmais-row--stack & {
+		flex: 0 0 auto;
+	}
+}
+
+.cmais-pill.components-button {
+	display: flex;
+	align-items: center;
+	flex: 1 1 auto;
+	min-width: 0;
+	height: $ais-control-height;
+	padding: 0 $grid-unit-10 0 $grid-unit-15 - 2px;
+	gap: $grid-unit-10;
+	justify-content: flex-start;
+	border-radius: $ais-radius-control;
+	background: $gray-100;
+	color: $gray-900;
+	font-size: $font-size-medium;
+	font-weight: 500;
+	line-height: 20px;
+
+	&:hover:not(:disabled) {
+		background: $gray-200;
+		color: $gray-900;
+	}
+
+	&[aria-expanded="true"] {
+		background: $gray-200;
+		box-shadow: inset 0 0 0 1.5px $ais-theme;
+	}
+
+	&:focus-visible {
+		box-shadow: inset 0 0 0 var(--wp-admin-border-width-focus, 2px) $ais-theme;
+	}
+
+	svg {
+		display: block;
+	}
+}
+
+.cmais-pill__icon,
+.cmais-pill__chevron {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+}
+
+.cmais-pill__chevron {
+	margin-left: auto;
+	color: $gray-700;
+}
+
+.cmais-pill__value {
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}

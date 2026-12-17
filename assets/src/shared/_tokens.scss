@@ -1,0 +1,7 @@
+// Shared sizes for the generator and the Style Profile screen.
+@use "@wordpress/base-styles/variables" as *;
+
+$ais-theme: var(--wp-admin-theme-color, #3858e9);
+$ais-control-height: $grid-unit-50; // 40px, the same as core's "next" controls.
+$ais-radius-control: $radius-large; // 8px: pills, tiles, buttons.
+$ais-radius-panel: 12px; // Panel, prompt box, result cards.

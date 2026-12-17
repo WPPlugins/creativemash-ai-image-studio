@@ -1,0 +1,33 @@
+// Shared by several screens: status pills.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../../shared/tokens" as *;
+
+/* Status pills (no core equivalent). */
+.cmais-pill {
+	display: inline-block;
+	padding: 0 $grid-unit-10;
+	border-radius: $radius-full;
+	background: $gray-100;
+	color: $gray-900;
+	font-size: $font-size-small;
+	line-height: $grid-unit-30;
+	white-space: nowrap;
+
+	&--ok {
+		background: rgba($alert-green, 0.15);
+	}
+
+	&--error {
+		background: rgba($alert-red, 0.12);
+		color: $alert-red;
+	}
+
+	&--info {
+		margin-left: $grid-unit-05;
+		background: transparent;
+		box-shadow: inset 0 0 0 $border-width $ais-theme;
+		color: $ais-theme;
+	}
+}

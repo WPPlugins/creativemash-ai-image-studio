@@ -1,0 +1,61 @@
+// Layout: the generator, the Studio's two columns, loading.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../tokens" as *;
+
+.cmais-generator {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-20;
+
+	.components-notice {
+		margin: 0;
+	}
+}
+
+// Studio: the panel on the left, results on the right. Stacks on narrow screens.
+.cmais-generator--studio {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: $grid-unit-30;
+	margin-top: $grid-unit-20;
+
+	.cmais-generator__notice {
+		flex: 1 1 100%;
+	}
+
+	.cmais-generator__panel {
+		// Wide enough for the count, size and quality on one line, with room for longer size names.
+		flex: 0 1 480px;
+		// Lets the panel shrink below its content's natural width on small screens.
+		min-width: 0;
+		max-width: 480px;
+		padding: $grid-unit-20 + $grid-unit-05;
+		background: $white;
+		border: $border-width solid $gray-200;
+		border-radius: $ais-radius-panel;
+	}
+
+	.cmais-results {
+		flex: 999 1 420px;
+		min-width: 0;
+	}
+
+	// Too narrow for the two columns (admin menu + panel + results): stack them, full width.
+	@media (max-width: 1140px) {
+		.cmais-generator__panel,
+		.cmais-results {
+			flex: 1 1 100%;
+			max-width: none;
+		}
+	}
+}
+
+.cmais-loading {
+	display: flex;
+	align-items: center;
+	gap: $grid-unit-10;
+	color: $gray-700;
+}

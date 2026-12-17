@@ -1,0 +1,311 @@
+// Settings: AI provider cards, model table and prices, save bar, sizes, AI label, rules and the key link.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../../shared/tokens" as *;
+
+/* AI providers: one card each, like WordPress's Settings → Connectors. */
+.cmais-connectors {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-20;
+	max-width: 960px;
+	margin: $grid-unit-20 0 $grid-unit-30;
+}
+
+.cmais-connector {
+	padding: $grid-unit-20 $grid-unit-30;
+	border: $border-width solid $gray-300;
+	border-radius: $radius-large;
+	background: $white;
+}
+
+.cmais-connector__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: $grid-unit-20;
+}
+
+.cmais-connector__logo {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: $grid-unit-50;
+	height: $grid-unit-50;
+
+	img {
+		width: 100%;
+		height: 100%;
+	}
+
+	.dashicons {
+		width: 36px;
+		height: 36px;
+		font-size: 36px;
+	}
+}
+
+.cmais-connector__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 200px;
+}
+
+.cmais-connector__name {
+	font-size: $font-size-large;
+}
+
+.cmais-connector__body {
+	margin-top: $grid-unit-20;
+	padding-top: $grid-unit-20;
+	border-top: $border-width solid $gray-200;
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}
+
+.cmais-connector__label {
+	display: block;
+	margin-bottom: $grid-unit-05;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.cmais-connector__masked.regular-text {
+	width: 100%;
+	max-width: 100%;
+	background: $gray-100;
+	font-family: $editor-html-font;
+	letter-spacing: 0.05em;
+}
+
+.cmais-connector__connect {
+	margin-top: $grid-unit-15;
+}
+
+.cmais-connector__field {
+	display: flex;
+	flex-wrap: wrap;
+	gap: $grid-unit-10;
+	margin-top: 0;
+}
+
+.cmais-connector__more-toggle {
+	margin: $grid-unit-20 0 0;
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: $grid-unit-05;
+	}
+
+	.button .dashicons {
+		width: 20px;
+		height: 20px;
+		font-size: 20px;
+		line-height: 1;
+		transition: transform 0.15s ease-out;
+	}
+
+	.button[aria-expanded="true"] .dashicons {
+		transform: rotate(180deg);
+	}
+}
+
+.cmais-connector__more {
+	margin-top: $grid-unit-15;
+}
+
+/* Model table: price source link and "Change prices", side by side. */
+.cmais-price-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: $grid-unit-05 $grid-unit-15;
+}
+
+/* Model table: token price overrides, opened by the "Change prices" link. */
+.cmais-price-fields {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: $grid-unit-05 $grid-unit-10;
+	align-items: center;
+	margin-top: $grid-unit-10;
+
+	&[hidden] {
+		display: none;
+	}
+
+	.description {
+		grid-column: 1 / -1;
+	}
+
+	// Blank boxes show the published price, greyed out so it reads as a default.
+	input::placeholder {
+		color: $gray-600;
+		opacity: 1;
+	}
+}
+
+/* Settings save bar: stays in view; content is a core .submit paragraph. */
+.cmais-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	margin: $grid-unit-40 (-$grid-unit-20) 0;
+	padding: 0 $grid-unit-20;
+	background: $white;
+	border-top: $border-width solid $gray-300;
+
+	.submit {
+		display: flex;
+		align-items: center;
+		gap: $grid-unit-20;
+		margin: 0;
+		padding: $grid-unit-15 0;
+	}
+}
+
+.cmais-savebar__status {
+	font-weight: 600;
+}
+
+/* Size presets: a compact table with width and height side by side. */
+.cmais-sizes {
+	max-width: 520px; // Same as the core .card below it.
+
+	td {
+		vertical-align: middle;
+	}
+
+	.cmais-sizes__size {
+		white-space: nowrap;
+	}
+
+	.cmais-sizes__actions {
+		width: 1%;
+		text-align: right;
+	}
+}
+
+/* Settings > Features > AI label: badge options above a preview of the same width. */
+$ais-badge-width: 420px;
+
+.cmais-badge-settings {
+	margin: 0;
+
+	&__options {
+		width: $ais-badge-width;
+		max-width: 100%;
+		margin-top: $grid-unit-15;
+	}
+
+	// "Where" on its own row, then Corner, Size and Colour side by side.
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: $grid-unit-10 $grid-unit-15;
+		margin-bottom: $grid-unit-15;
+
+		p {
+			display: flex;
+			flex-direction: column;
+			gap: $grid-unit-05;
+			margin: 0;
+		}
+
+		// Core gives form-table labels a bottom margin; the gap above is enough.
+		label {
+			margin: 0;
+		}
+
+		select {
+			width: 100%;
+			max-width: none;
+		}
+	}
+
+	&__where {
+		grid-column: 1 / -1;
+	}
+
+	.description {
+		margin-top: $grid-unit-10;
+	}
+}
+
+.cmais-badge-preview {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: $radius-medium;
+	background: linear-gradient(135deg, #9fb7e8, #2f4fa3);
+}
+
+/* Rules: one post or page, found by typing part of its title. */
+.cmais-rules__search {
+	position: relative;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.cmais-rules__results {
+	position: absolute;
+	z-index: 10;
+	top: 100%;
+	left: 0;
+	min-width: 100%;
+	max-height: 240px;
+	margin: 2px 0 0;
+	padding: $grid-unit-05 0;
+	overflow-y: auto;
+	border: $border-width solid $gray-300;
+	border-radius: $radius-small;
+	background: $white;
+	box-shadow: $elevation-x-small;
+
+	li {
+		margin: 0;
+		padding: 0 $grid-unit-10;
+	}
+
+	.button-link {
+		display: block;
+		width: 100%;
+		padding: $grid-unit-05 0;
+		text-align: left;
+		text-decoration: none;
+	}
+}
+
+/* AI connections: "Get your API key at <site>" with an ⓘ that shows the steps. */
+.cmais-key-link {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: $grid-unit-05;
+}
+
+.cmais-key-info.button-link {
+	display: inline-flex;
+	color: $gray-700;
+	text-decoration: none;
+
+	&:hover,
+	&[aria-expanded="true"] {
+		color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+
+.cmais-key-steps {
+	margin: $grid-unit-05 0 $grid-unit-10 $grid-unit-30;
+
+	li {
+		margin-bottom: $grid-unit-05;
+	}
+}

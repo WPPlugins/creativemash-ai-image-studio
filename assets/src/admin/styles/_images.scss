@@ -1,0 +1,419 @@
+// Images page: grid, lightbox, filters, missing pictures, bulk actions and Select mode.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../../shared/tokens" as *;
+
+/* Images grid. */
+.cmais-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: $grid-unit-20;
+	margin: $grid-unit-20 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cmais-gallery__item {
+	margin: 0;
+}
+
+.cmais-gallery__image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	border: $border-width solid $gray-300;
+	border-radius: $radius-small;
+	background: $gray-100;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.dashicons {
+		color: $gray-600;
+	}
+
+	&:hover {
+		border-color: $gray-600;
+	}
+
+	&:focus {
+		outline: 2px solid transparent;
+	}
+
+	&:focus-visible {
+		box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 2px) $ais-theme;
+	}
+}
+
+.cmais-gallery__image {
+	aspect-ratio: 1;
+
+	img {
+		object-fit: contain;
+	}
+}
+
+.cmais-gallery__meta {
+	margin: $grid-unit-05 0 0;
+	color: $gray-700;
+	font-size: $helptext-font-size;
+}
+
+/* Images page: full-screen lightbox with the image, its details and arrows. */
+.cmais-viewer-open {
+	overflow: hidden;
+}
+
+.cmais-viewer {
+	position: fixed;
+	z-index: 100000;
+	inset: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	background: rgba($gray-900, 0.94);
+
+	&[hidden] {
+		display: none;
+	}
+
+	@media (max-width: $break-medium) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) auto;
+	}
+}
+
+.cmais-viewer__stage {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 0;
+	padding: $grid-unit-40 $grid-unit-80;
+
+	@media (max-width: $break-medium) {
+		padding: $grid-unit-60 $grid-unit-20 $grid-unit-20;
+	}
+}
+
+.cmais-viewer__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	border-radius: $radius-small;
+}
+
+.cmais-viewer__arrow,
+.cmais-viewer__close {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: $grid-unit-60;
+	height: $grid-unit-60;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba($white, 0.12);
+	color: $white;
+	font-size: 32px;
+	line-height: 1;
+	cursor: pointer;
+
+	&:hover:not(:disabled) {
+		background: rgba($white, 0.24);
+	}
+
+	&:focus-visible {
+		outline: 2px solid $white;
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		opacity: 0.3;
+		cursor: default;
+	}
+}
+
+.cmais-viewer__arrow {
+	top: 50%;
+	transform: translateY(-50%);
+
+	&--prev {
+		left: $grid-unit-15;
+	}
+
+	&--next {
+		right: $grid-unit-15;
+	}
+}
+
+.cmais-viewer__close {
+	top: $grid-unit-15;
+	right: $grid-unit-15;
+	width: $grid-unit-50;
+	height: $grid-unit-50;
+}
+
+.cmais-viewer__side {
+	overflow-y: auto;
+	padding: $grid-unit-30;
+	padding-top: $grid-unit-80;
+	background: $white;
+
+	@media (max-width: $break-medium) {
+		max-height: 40vh;
+		padding-top: $grid-unit-20;
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: $grid-unit-10 $grid-unit-15;
+		margin: 0 0 $grid-unit-20;
+	}
+
+	dt {
+		color: $gray-700;
+	}
+
+	dd {
+		margin: 0;
+	}
+}
+
+.cmais-viewer__prompt {
+	margin: 0 0 $grid-unit-20;
+}
+
+.cmais-viewer__prompt-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: $grid-unit-05;
+	color: $gray-700;
+}
+
+.cmais-viewer__text {
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+// Same look as the copy icon on the style screen and in the Studio.
+.cmais-viewer__copy {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: $button-size-small;
+	height: $button-size-small;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: $gray-700;
+	cursor: pointer;
+
+	&:hover {
+		background: $gray-100;
+		color: var(--wp-admin-theme-color, #3858e9);
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 2px) var(--wp-admin-theme-color, #3858e9);
+	}
+}
+
+.cmais-viewer__position {
+	margin: 0 0 $grid-unit-20;
+	font-weight: 600;
+}
+
+.cmais-viewer__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: $grid-unit-15;
+}
+
+/* Images page: the count and list/grid switch on the same line as the filters. */
+.cmais-filters__right {
+	display: flex;
+	align-items: center;
+	gap: $grid-unit-15;
+
+	.view-switch,
+	.tablenav-pages {
+		float: none;
+		margin: 0;
+	}
+}
+
+/* Images and Reports: keep the filters on small screens (core hides list filters there),
+   wrapping onto as many lines as they need. */
+@media (max-width: $break-medium) {
+	.cmais-reports form[data-cmais-filters] {
+		.tablenav.top {
+			height: auto;
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: $grid-unit-10;
+			float: none;
+			margin-bottom: $grid-unit-10;
+
+			select,
+			input[type="date"] {
+				flex: 1 1 140px;
+				max-width: none;
+				margin: 0;
+			}
+
+			.button {
+				margin: 0;
+			}
+		}
+
+		.cmais-filters__right {
+			float: none;
+			justify-content: space-between;
+			width: 100%;
+		}
+
+		.view-switch,
+		.displaying-num {
+			display: block;
+		}
+	}
+
+	// The list view scrolls sideways instead of running off the screen.
+	.cmais-reports [data-cmais-lightbox-root] > .widefat {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+/* Images page: a plain grey tile where there's no picture (never made, or its copy is gone). */
+.cmais-gallery__image {
+	text-decoration: none;
+}
+
+.cmais-missing {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: $grid-unit-05;
+	width: 100%;
+	height: 100%;
+	background: $gray-100;
+	color: $gray-700;
+	font-size: $helptext-font-size;
+	text-align: center;
+
+	.dashicons {
+		width: 24px;
+		height: 24px;
+		font-size: 24px;
+		color: $gray-600;
+	}
+
+	&.is-failed .dashicons {
+		color: $alert-yellow;
+	}
+
+	.cmais-missing__reason {
+		max-width: 90%;
+		color: $gray-600;
+		font-size: 12px;
+	}
+
+	&--small {
+		width: 56px;
+		height: 56px;
+		border: $border-width solid $gray-300;
+		border-radius: $radius-small;
+
+		.cmais-missing__text,
+		.cmais-missing__reason {
+			display: none;
+		}
+	}
+}
+
+.cmais-viewer__img[hidden],
+.cmais-viewer__empty[hidden] {
+	display: none;
+}
+
+// No picture: a plain panel the shape of an image, with the reason in the middle.
+.cmais-viewer__empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: min(100%, 960px);
+	aspect-ratio: 16 / 9;
+	margin: 0;
+	border-radius: $radius-medium;
+	background: $gray-800;
+	color: $white;
+	font-size: 20px;
+	font-weight: 500;
+}
+
+/* Images page: bulk actions above the list, and Delete in the lightbox. */
+.cmais-bulk {
+	display: flex;
+	gap: $grid-unit-10;
+	align-items: center;
+	height: auto;
+	margin: 0 0 $grid-unit-10;
+
+	select {
+		margin: 0;
+	}
+}
+
+.cmais-viewer__delete {
+	margin-top: $grid-unit-20;
+	padding-top: $grid-unit-15;
+	border-top: $border-width solid $gray-200;
+}
+
+/* Grid "Select" mode: each image gets a tick; picked ones are outlined. */
+.cmais-gallery__item {
+	position: relative;
+}
+
+.cmais-gallery__check[type="checkbox"] {
+	position: absolute;
+	z-index: 1;
+	top: $grid-unit-10;
+	left: $grid-unit-10;
+	display: none;
+	margin: 0;
+	pointer-events: none;
+}
+
+.cmais-gallery.is-selecting {
+	.cmais-gallery__check {
+		display: block;
+	}
+
+	.cmais-gallery__image {
+		cursor: pointer;
+	}
+
+	.is-selected .cmais-gallery__image {
+		border-color: $ais-theme;
+		box-shadow: 0 0 0 2px $ais-theme;
+	}
+}

@@ -1,0 +1,11 @@
+// Generator UI (block editor panel, Classic Editor modal, Studio).
+// Uses only WordPress design tokens from @wordpress/base-styles, the same ones the block
+// editor and @wordpress/components use, so it matches core in every admin colour scheme.
+@use "voice";
+@use "prompt";
+@use "generator/layout";
+@use "generator/form";
+@use "generator/pills";
+@use "generator/references";
+@use "generator/output";
+@use "generator/results";

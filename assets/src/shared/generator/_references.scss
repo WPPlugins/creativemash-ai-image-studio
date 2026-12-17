@@ -1,0 +1,258 @@
+// References: style images, named images, own images and @ mentions.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../tokens" as *;
+
+.cmais-refs {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-10;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	&__head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		width: 100%;
+	}
+
+	&__count {
+		color: $gray-700;
+		font-size: $font-size-small;
+		font-weight: 400;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	&__label {
+		display: block;
+		margin-bottom: $grid-unit-05;
+		color: $gray-700;
+		font-size: $helptext-font-size;
+	}
+
+	&__row {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 6px;
+	}
+
+	&__thumb {
+		position: relative;
+		display: block;
+		aspect-ratio: 1;
+		overflow: hidden;
+		border: $border-width solid $gray-200;
+		border-radius: $ais-radius-control;
+		background: $gray-100;
+		cursor: pointer;
+
+		img,
+		.cmais-refs__missing {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		input[type="checkbox"] {
+			position: absolute;
+			top: 3px;
+			left: 3px;
+			margin: 0;
+		}
+
+		&.is-off img {
+			opacity: 0.35;
+		}
+	}
+
+	&__missing {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: $gray-700;
+	}
+}
+
+// Named images: characters, logos, the person's own images, and Add.
+.cmais-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+	gap: $grid-unit-10;
+}
+
+.cmais-tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 88px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: $border-width solid $gray-200;
+	border-radius: $ais-radius-control + 2px;
+	background: $gray-100;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	appearance: none;
+
+	&__img {
+		flex: 1;
+		min-height: 0;
+
+		img,
+		.cmais-refs__missing {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__label {
+		display: flex;
+		align-items: center;
+		gap: $grid-unit-05;
+		height: $grid-unit-30;
+		padding: 0 6px;
+		overflow: hidden;
+		background: $white;
+		font-size: $font-size-small;
+		line-height: 16px;
+		white-space: nowrap;
+
+		svg {
+			display: block;
+			flex-shrink: 0;
+			color: $gray-700;
+		}
+	}
+
+	&__name {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	// The same tick as the style images, top left.
+	&__check[type="checkbox"] {
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		margin: 0;
+	}
+
+	&.is-locked {
+		cursor: default;
+	}
+
+	&.is-off .cmais-tile__img img {
+		opacity: 0.35;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $ais-theme;
+		outline-offset: 1px;
+	}
+
+	&:disabled {
+		cursor: default;
+		opacity: 0.6;
+	}
+
+	&--add {
+		align-items: center;
+		justify-content: center;
+		gap: $grid-unit-05;
+		border-style: dashed;
+		border-color: $gray-600;
+		background: $white;
+		font-size: $font-size-small;
+
+		svg {
+			color: $gray-700;
+		}
+	}
+
+	&__remove.components-button {
+		position: absolute;
+		top: $grid-unit-05;
+		right: $grid-unit-05;
+		min-width: 0;
+		border-radius: $radius-medium;
+		background: $white;
+	}
+}
+
+.cmais-own-dialog {
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: $grid-unit-20;
+	}
+
+	&__thumb {
+		width: $grid-unit-80 + $grid-unit-40;
+		height: $grid-unit-80 + $grid-unit-40;
+		object-fit: cover;
+		border-radius: $radius-medium;
+		background: $gray-100;
+	}
+
+	&__actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: $grid-unit-10;
+	}
+}
+
+.cmais-mentions {
+	.components-popover__content {
+		min-width: 220px;
+		max-width: 320px;
+		padding: $grid-unit-05;
+	}
+
+	&__item {
+		display: flex;
+		align-items: center;
+		gap: $grid-unit-10;
+		width: 100%;
+		padding: 6px $grid-unit-10;
+		border: 0;
+		border-radius: $radius-medium;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+
+		img,
+		.cmais-mentions__blank {
+			flex-shrink: 0;
+			width: $grid-unit-40;
+			height: $grid-unit-40;
+			border-radius: $radius-medium;
+			background: $gray-100;
+			object-fit: cover;
+		}
+
+		small {
+			display: block;
+			color: $gray-700;
+			font-size: $helptext-font-size;
+		}
+
+		&.is-active,
+		&:hover {
+			background: $gray-100;
+		}
+	}
+}

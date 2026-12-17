@@ -1,0 +1,135 @@
+/**
+ * Voice input: a microphone (MicButton) in the corner of a text box, and the
+ * "Listening…" state. Used by the editor panel, Studio and the Style Profile screen.
+ */
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+
+.cmais-voice__field {
+	position: relative;
+	display: block;
+
+	&.has-mic textarea {
+		padding-right: $grid-unit-50 + $grid-unit-05;
+	}
+}
+
+// While listening the box itself looks live, like a focused field.
+.cmais-voice.is-listening textarea {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+}
+
+.cmais-voice__status,
+.cmais-voice__error {
+	display: block;
+	margin-top: $grid-unit-10;
+}
+
+.cmais-voice__error {
+	color: $alert-red;
+}
+
+// The mic in the generator's text boxes: a quiet icon; while listening, a blue button with
+// small bars that move with the speaker's voice (no spreading ring).
+.cmais-voice__corner {
+	display: inline-flex;
+	align-items: center;
+	gap: $grid-unit-10;
+	margin-left: auto;
+
+	&--float {
+		position: absolute;
+		right: $grid-unit-15;
+		bottom: $grid-unit-05;
+	}
+}
+
+.cmais-voice__corner .cmais-voice__status {
+	margin: 0;
+	color: var(--wp-admin-theme-color, #3858e9);
+	font-size: $helptext-font-size;
+	font-weight: 500;
+}
+
+.cmais-mic.components-button {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: $button-size-small;
+	min-width: 0;
+	height: $button-size-small;
+	padding: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: $gray-700;
+	transition: background-color 0.15s ease-out, color 0.15s ease-out;
+
+	&:hover:not(:disabled) {
+		background: $gray-100;
+		color: var(--wp-admin-theme-color, #3858e9);
+	}
+
+	&:focus-visible {
+		outline: 2px solid transparent;
+		box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 2px) var(--wp-admin-theme-color, #3858e9);
+	}
+
+	&.is-listening,
+	&.is-listening:hover:not(:disabled) {
+		background: var(--wp-admin-theme-color, #3858e9);
+		color: $white;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.cmais-mic__bars {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	width: 14px;
+	height: 14px;
+
+	span {
+		display: block;
+		width: 2px;
+		min-height: 3px;
+		border-radius: 1px;
+		background: currentColor;
+		transition: height 0.08s linear;
+	}
+}
+
+// No sound level available: the bars bob gently on their own.
+@media (prefers-reduced-motion: no-preference) {
+	.cmais-mic.is-idle-bars .cmais-mic__bars span {
+		animation: cmais-mic-bob 0.9s ease-in-out infinite alternate;
+
+		&:nth-child(2) {
+			animation-delay: -0.3s;
+		}
+
+		&:nth-child(3) {
+			animation-delay: -0.6s;
+		}
+
+		&:nth-child(4) {
+			animation-delay: -0.15s;
+		}
+	}
+}
+
+@keyframes cmais-mic-bob {
+	from {
+		transform: scaleY(0.5);
+	}
+
+	to {
+		transform: scaleY(1.1);
+	}
+}

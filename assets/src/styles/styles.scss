@@ -1,0 +1,269 @@
+// Style Profile edit screen: the same text boxes, mic, pills and buttons as the Studio.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../shared/tokens" as *;
+@use "../shared/voice";
+@use "../shared/prompt";
+// The Studio's pills and menus, for the Image settings pickers.
+@use "../shared/generator/pills";
+@use "../shared/generator/output";
+
+.cmais-icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+
+	svg {
+		display: block;
+	}
+}
+
+// Labels and hints, as in the Studio.
+.cmais-fields .cmais-form__label,
+.cmais-defaults .cmais-form__label {
+	display: block;
+	margin: 0 0 $grid-unit-10;
+	padding: 0;
+	font-size: $font-size-x-small;
+	font-weight: 600;
+	line-height: 16px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: $gray-900;
+}
+
+.cmais-fields .cmais-form__hint,
+.cmais-defaults .cmais-form__hint {
+	margin: $grid-unit-05 0 0;
+	color: $gray-700;
+	font-size: $helptext-font-size;
+}
+
+// Visual system ---------------------------------------------------------------
+
+.cmais-fields {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-30;
+	padding: $grid-unit-10 0;
+
+	.cmais-prompt__box {
+		min-height: 0;
+	}
+
+	.cmais-prompt__textarea {
+		min-height: 40px;
+	}
+
+	#cmais_master_prompt {
+		font-family: $editor-html-font;
+		font-size: $default-font-size;
+	}
+
+	// The AI action: core's blue outline button, with a blue sparkle.
+	.cmais-ai-button.components-button {
+		gap: $grid-unit-10;
+		height: $grid-unit-40 + $grid-unit-05;
+		padding: 0 $grid-unit-15;
+		border-radius: $ais-radius-control;
+		font-weight: 500;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $grid-unit-15;
+		margin-top: -$grid-unit-15;
+
+		.notice {
+			margin: 0;
+		}
+	}
+}
+
+// Reference images ------------------------------------------------------------
+
+.cmais-refs {
+	.cmais-soft-button {
+		margin-top: $grid-unit-15;
+	}
+
+	&__item[data-role="style"] input[type="text"] {
+		visibility: hidden;
+	}
+
+	// Type and name: small versions of the Studio's pill and field.
+	&__item select,
+	&__item select:focus {
+		height: $grid-unit-40;
+		min-height: $grid-unit-40;
+		padding: 0 $grid-unit-30 0 $grid-unit-10;
+		border: 0;
+		border-radius: $ais-radius-control;
+		// Core's taller line height sits the text low; centre it with the arrow.
+		line-height: $grid-unit-40;
+		background-color: $gray-100;
+		background-position: right $grid-unit-10 center;
+		color: $gray-900;
+		font-weight: 500;
+		box-shadow: none;
+	}
+
+	&__item select:hover {
+		background-color: $gray-200;
+		color: $gray-900;
+	}
+
+	&__item select:focus-visible {
+		box-shadow: inset 0 0 0 var(--wp-admin-border-width-focus, 2px) $ais-theme;
+	}
+
+	&__item input[type="text"] {
+		border-color: $gray-400;
+		border-radius: $ais-radius-control;
+	}
+
+	&__key {
+		margin: $grid-unit-15 0 0;
+		color: $gray-700;
+		font-size: $helptext-font-size;
+
+		li {
+			margin: 0 0 2px;
+		}
+
+		strong {
+			color: $gray-900;
+			font-weight: 600;
+		}
+	}
+}
+
+// Generation defaults: three columns on wide screens, two on medium, one on small ------------------------
+
+.cmais-defaults {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: $grid-unit-30 $grid-unit-30;
+	padding: $grid-unit-10 0;
+
+	@media (min-width: $break-medium) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media (min-width: $break-wide) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	// The pickers sit in the same grid as the other fields.
+	&__pickers {
+		display: contents;
+	}
+
+	&__field {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	&__range {
+		margin-top: $grid-unit-15;
+	}
+
+	&__custom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $grid-unit-10;
+		margin-top: $grid-unit-10;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__check {
+		display: block;
+		margin-top: $grid-unit-10;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+}
+
+// A native select dressed as the Studio's pill.
+.cmais-select {
+	position: relative;
+	display: flex;
+	align-items: center;
+
+	&__icon,
+	&__chevron {
+		position: absolute;
+		pointer-events: none;
+		color: $gray-900;
+	}
+
+	&__icon {
+		left: $grid-unit-15 - 2px;
+	}
+
+	&__chevron {
+		right: $grid-unit-10;
+		color: $gray-700;
+	}
+
+	select,
+	select:focus {
+		width: 100%;
+		max-width: none;
+		height: $ais-control-height;
+		min-height: $ais-control-height;
+		padding: 0 $grid-unit-40 0 ($grid-unit-15 - 2px + 18px + $grid-unit-10);
+		border: 0;
+		border-radius: $ais-radius-control;
+		background: $gray-100;
+		color: $gray-900;
+		font-size: $font-size-medium;
+		font-weight: 500;
+		line-height: 20px;
+		box-shadow: none;
+		cursor: pointer;
+		appearance: none;
+	}
+
+	select:hover {
+		background: $gray-200;
+		color: $gray-900;
+	}
+
+	select:focus-visible {
+		box-shadow: inset 0 0 0 var(--wp-admin-border-width-focus, 2px) $ais-theme;
+		outline: 2px solid transparent;
+	}
+}
+
+// The copy icon in the top-right corner of the Style prompt and Things to avoid boxes.
+.cmais-prompt__box.has-copy {
+	position: relative;
+
+	.cmais-prompt__textarea {
+		padding-right: $grid-unit-40 + $grid-unit-05;
+	}
+}
+
+// Lined up with the microphone below it: same size, same distance from the right edge.
+.cmais-prompt__copy {
+	position: absolute;
+	top: $grid-unit-15;
+	right: $grid-unit-15 + 2px;
+	z-index: 1;
+	line-height: 0;
+}

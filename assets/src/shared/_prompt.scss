@@ -1,0 +1,105 @@
+// The prompt box and the soft button, shared by the generator and the Style Profile screen.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "tokens" as *;
+
+// Prompt ---------------------------------------------------------------------
+
+.cmais-prompt {
+	min-width: 0;
+
+	&__box {
+		display: flex;
+		flex-direction: column;
+		gap: $grid-unit-10;
+		padding: $grid-unit-15 $grid-unit-15 + 2px;
+		border: $border-width solid $gray-400;
+		border-radius: $ais-radius-panel;
+		background: $white;
+		min-height: 120px;
+		overflow: hidden;
+		resize: vertical;
+
+		&:focus-within {
+			border-color: $ais-theme;
+			box-shadow: 0 0 0 1px $ais-theme;
+		}
+
+		// Locked while generating: grey the whole box, not just the text field.
+		&.is-disabled {
+			background: $gray-100;
+			border-color: $gray-300;
+			color: $gray-600;
+			cursor: not-allowed;
+
+			.cmais-prompt__textarea,
+			.components-toggle-control label {
+				cursor: not-allowed;
+			}
+		}
+	}
+
+	// The box carries the border, not the text field.
+	&__textarea,
+	&__textarea:focus,
+	&__textarea:disabled,
+	&.is-listening &__textarea {
+		display: block;
+		width: 100%;
+		min-height: 72px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		outline: none;
+		box-shadow: none;
+		background: transparent;
+		flex: 1 1 auto;
+		resize: none;
+		font-size: $font-size-medium;
+		line-height: 1.5;
+	}
+
+	&.is-listening &__box {
+		border-color: $ais-theme;
+		box-shadow: 0 0 0 1px $ais-theme;
+	}
+
+	&__foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $grid-unit-10;
+		min-height: $button-size-small;
+
+		.components-toggle-control .components-base-control__field {
+			margin-bottom: 0;
+		}
+	}
+}
+
+.cmais-soft-button.components-button {
+	height: $grid-unit-40 + $grid-unit-05;
+	padding: 0 $grid-unit-15;
+	gap: $grid-unit-10;
+	border-radius: $ais-radius-control;
+	background: $white;
+	box-shadow: inset 0 0 0 1px $gray-200;
+	color: $gray-900;
+	font-weight: 500;
+
+	&:hover:not(:disabled) {
+		background: $gray-100;
+		color: $gray-900;
+	}
+
+	// Nothing to act on yet: plain grey text, not a button.
+	&:disabled,
+	&[aria-disabled="true"] {
+		background: transparent;
+		box-shadow: none;
+		color: $gray-600;
+		opacity: 1;
+	}
+}
+

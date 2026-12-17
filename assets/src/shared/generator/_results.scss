@@ -1,0 +1,360 @@
+// Results: cards, the larger view, discard, Classic modal and the big window.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../tokens" as *;
+
+.cmais-results {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-20;
+	min-width: 0;
+
+	&__grid {
+		display: grid;
+		// Each card is wide enough for its buttons on one line (Use as featured image, Refine, ⋯);
+		// on a narrow screen a card takes the full width instead.
+		grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
+		gap: $grid-unit-20;
+		align-items: start;
+	}
+
+	&__empty {
+		margin: 0;
+		padding: $grid-unit-40 $grid-unit-20;
+		border: $border-width dashed $gray-300;
+		border-radius: $radius-large;
+		color: $gray-700;
+		text-align: center;
+	}
+}
+
+.cmais-generator--post .cmais-results__grid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+// The narrow sidebar: the main button gets its own full-width line, Refine and ⋯ share the next.
+.cmais-generator--post .cmais-result__actions > .cmais-result__main {
+	flex: 1 1 100%;
+	justify-content: center;
+}
+
+.cmais-result__main.components-button.is-secondary:not(:disabled) {
+	background: $white;
+
+	// Fills with the theme's darker blue on hover.
+	&:hover {
+		background: var(--wp-admin-theme-color-darker-10, #2145e6);
+		box-shadow: none;
+		color: $white;
+	}
+}
+
+.cmais-result {
+	display: flex;
+	flex-direction: column;
+	gap: $grid-unit-10;
+	min-width: 0;
+
+	&__frame {
+		position: relative;
+		overflow: hidden;
+		border-radius: $radius-medium;
+		background: $gray-100;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+	}
+
+	// The whole image opens the larger view.
+	&__open {
+		display: block;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
+
+		&:focus-visible {
+			outline: 2px solid $ais-theme;
+			outline-offset: -2px;
+		}
+
+		&:disabled {
+			cursor: default;
+		}
+	}
+
+	&.is-busy &__frame img {
+		opacity: 0.4;
+	}
+
+	&__overlay {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: $grid-unit-10;
+		padding: $grid-unit-20;
+		font-weight: 500;
+		text-align: center;
+	}
+
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $grid-unit-05 $grid-unit-10;
+		margin: 0;
+		color: $gray-700;
+		font-size: $helptext-font-size;
+
+		> span + span::before {
+			content: "·";
+			margin-right: $grid-unit-10;
+		}
+
+		.cmais-badge + span::before {
+			content: none;
+		}
+	}
+
+	&__alt {
+		display: flex;
+		align-items: flex-end;
+		gap: $grid-unit-10;
+
+		.components-base-control {
+			flex: 1;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: $grid-unit-10;
+
+		// The ⋯ menu stays inside the card, on the right; buttons wrap when the card is narrow.
+		> .components-dropdown {
+			margin-left: auto;
+		}
+	}
+
+	&__refine {
+		display: flex;
+		flex-direction: column;
+		gap: $grid-unit-10;
+
+		// The send button: as wide as its text, like the other card buttons.
+		> .components-button {
+			align-self: flex-start;
+		}
+	}
+
+	// A request still running: the rough preview (if any) behind a status line.
+	&--pending &__frame {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 16 / 9;
+
+		img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			filter: blur(1px);
+			opacity: 0.6;
+		}
+	}
+
+	&__pending {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: $grid-unit-10;
+		padding: $grid-unit-10 $grid-unit-15;
+		border-radius: $radius-medium;
+		background: rgba($white, 0.85);
+		font-weight: 500;
+	}
+}
+
+// Studio: each image is its own white card.
+.cmais-generator--studio .cmais-result {
+	padding: $grid-unit-15;
+	background: $white;
+	border: $border-width solid $gray-200;
+	border-radius: $ais-radius-panel;
+}
+
+// Card and lightbox buttons: same rounding as the pills; Refine and other second actions are soft grey.
+.cmais-result__actions .components-button,
+.cmais-result__refine > .components-button,
+.cmais-lightbox__actions .components-button {
+	border-radius: $ais-radius-control;
+}
+
+// Not the main action (Set featured image / Save to Media Library), which keeps WordPress's outline look on white.
+.cmais-result__actions .components-button.is-secondary:not(.cmais-result__main),
+.cmais-result__actions .components-button.is-secondary:not(.cmais-result__main):not(:disabled),
+.cmais-lightbox__actions .components-button.is-secondary:not(.cmais-result__main),
+.cmais-lightbox__actions .components-button.is-secondary:not(.cmais-result__main):not(:disabled) {
+	background: $gray-100;
+	box-shadow: none;
+	color: $gray-900;
+
+	&:hover:not(:disabled) {
+		background: $gray-200;
+		color: $gray-900;
+	}
+}
+
+.cmais-result__frame {
+	position: relative;
+	border-radius: $ais-radius-control;
+}
+
+// The larger view: image on the left, details and actions on the right (stacked when narrow).
+.cmais-lightbox {
+	&__body {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $grid-unit-30;
+		align-items: flex-start;
+	}
+
+	&__image {
+		position: relative;
+		flex: 999 1 420px;
+		min-width: 0;
+		overflow: hidden;
+		border-radius: $radius-medium;
+		background: $gray-100;
+
+		img {
+			display: block;
+			width: 100%;
+			max-height: 70vh;
+			object-fit: contain;
+		}
+
+		&.is-busy img {
+			opacity: 0.4;
+		}
+	}
+
+	&__side {
+		flex: 1 1 260px;
+		display: flex;
+		flex-direction: column;
+		gap: $grid-unit-20;
+		min-width: 0;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $grid-unit-10;
+	}
+}
+
+.cmais-badge {
+	display: inline-block;
+	padding: 2px $grid-unit-10;
+	border-radius: $radius-medium;
+	background: rgba($alert-green, 0.18);
+	color: $gray-900;
+	font-size: $font-size-small;
+}
+
+.cmais-error-detail {
+	display: block;
+	margin-top: $grid-unit-05;
+	font-size: $helptext-font-size;
+	opacity: 0.8;
+}
+
+// Classic modal.
+.cmais-classic-modal {
+	max-width: $grid-unit-80 * 9;
+	width: 100%;
+}
+
+// "See all images" under the Studio results.
+.cmais-results__more {
+	margin: $grid-unit-15 0 0;
+}
+
+// The × in a result's corner: discard a preview, or hide a saved image from the list.
+.cmais-result__remove.components-button {
+	position: absolute;
+	top: $grid-unit-10;
+	right: $grid-unit-10;
+	width: $button-size-small;
+	min-width: 0;
+	height: $button-size-small;
+	padding: 0;
+	justify-content: center;
+	border-radius: 50%;
+	background: rgba($gray-900, 0.6);
+	color: $white;
+
+	&:hover:not(:disabled),
+	&:focus-visible {
+		background: rgba($gray-900, 0.85);
+		color: $white;
+	}
+}
+
+.cmais-confirm__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: $grid-unit-10;
+	margin-top: $grid-unit-20;
+}
+
+// The expand button at the top of the post panel, on the same line as "Setup".
+.cmais-expand {
+	position: relative;
+}
+
+.cmais-expand__button.components-button {
+	position: absolute;
+	z-index: 1;
+	top: -$grid-unit-05;
+	right: 0;
+}
+
+// The big window: room for the Studio layout, with the generator filling it.
+.cmais-wide-modal {
+	.components-modal__content {
+		padding-bottom: $grid-unit-30;
+	}
+
+
+	.cmais-generator--wide {
+		min-height: 100%;
+		margin-top: 0;
+	}
+
+	// Less room between the title and the panels: core reserves 72px for its header.
+	.components-modal__header {
+		height: auto;
+		padding-top: $grid-unit-20;
+		padding-bottom: 0;
+	}
+
+	.components-modal__content {
+		margin-top: 56px;
+		padding-top: 0;
+	}
+}

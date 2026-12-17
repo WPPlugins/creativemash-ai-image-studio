@@ -1,0 +1,142 @@
+// Reports: dashboard boxes, charts, count bars and thumbnails.
+@use "@wordpress/base-styles/colors" as *;
+@use "@wordpress/base-styles/variables" as *;
+@use "@wordpress/base-styles/breakpoints" as *;
+@use "../../shared/tokens" as *;
+
+/* Reports: layout grids around core .postbox boxes. */
+.cmais-tiles,
+.cmais-report-grid {
+	display: grid;
+	gap: $grid-unit-20;
+
+	.postbox {
+		margin: 0;
+		min-width: 0;
+	}
+}
+
+.cmais-tiles {
+	grid-template-columns: repeat(auto-fill, minmax($grid-unit-80 * 3, 1fr));
+	margin-bottom: $grid-unit-20;
+
+	.inside p {
+		margin: 0;
+	}
+}
+
+.cmais-tile__value {
+	font-size: $font-size-2x-large;
+	font-weight: 600;
+	line-height: 1.25;
+	font-variant-numeric: tabular-nums;
+}
+
+.cmais-report-grid {
+	grid-template-columns: repeat(auto-fill, minmax($grid-unit-80 * 6, 1fr));
+	margin-top: $grid-unit-20;
+
+	@media (max-width: $break-medium) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.cmais-report--wide {
+	grid-column: 1 / -1;
+}
+
+.cmais-report--chart {
+	margin-top: $grid-unit-20;
+}
+
+.cmais-report .num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Bar chart (no core equivalent). Bars follow the admin colour scheme. */
+.cmais-chart {
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	height: $grid-unit-80 * 3;
+	border-bottom: $border-width solid $gray-300;
+}
+
+.cmais-chart__col {
+	display: flex;
+	flex: 1;
+	align-items: flex-end;
+	height: 100%;
+}
+
+.cmais-chart__bar {
+	display: flex;
+	flex-direction: column-reverse;
+	width: 100%;
+	border-radius: $radius-small $radius-small 0 0;
+	overflow: hidden;
+
+	span {
+		display: block;
+		min-height: 1px;
+	}
+}
+
+.cmais-chart__axis {
+	display: flex;
+	justify-content: space-between;
+	margin-top: $grid-unit-05;
+	color: $gray-700;
+	font-size: $font-size-small;
+}
+
+.cmais-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: $grid-unit-20;
+
+	span {
+		display: inline-block;
+		width: $grid-unit-10;
+		height: $grid-unit-10;
+		margin-right: $grid-unit-05;
+		border-radius: $radius-x-small;
+	}
+}
+
+/* Horizontal count bars. */
+.cmais-bars li {
+	display: grid;
+	grid-template-columns: minmax($grid-unit-80 * 2, 40%) 1fr auto;
+	align-items: center;
+	gap: $grid-unit-10;
+}
+
+.cmais-bars__track {
+	height: $grid-unit-10;
+	background: $gray-100;
+	border-radius: $radius-full;
+	overflow: hidden;
+}
+
+.cmais-bars__fill {
+	display: block;
+	height: 100%;
+	background: $ais-theme;
+}
+
+.cmais-bars__n {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Thumbnails in Reports tables. */
+.cmais-thumb img {
+	display: block;
+	border-radius: $radius-small;
+}
+
+.cmais-thumb--unsaved img {
+	outline: $border-width dashed $gray-600;
+	outline-offset: 1px;
+}
